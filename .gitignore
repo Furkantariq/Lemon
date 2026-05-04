@@ -9,8 +9,9 @@ dist/
 web-build/
 expo-env.d.ts
 
-# Native
+# Native (prebuild / local runs)
 .kotlin/
+**/Pods/
 *.orig.*
 *.jks
 *.p8
@@ -21,7 +22,8 @@ expo-env.d.ts
 # Metro
 .metro-health-check*
 
-# debug
+# Logs & debug
+*.log
 npm-debug.*
 yarn-debug.*
 yarn-error.*
@@ -30,14 +32,24 @@ yarn-error.*
 .DS_Store
 *.pem
 
-# local env files
-.env*.local
+# Env — never commit real secrets (.env.example is tracked on purpose)
+.env
+.env.*
+!.env.example
 
 # typescript
 *.tsbuildinfo
+
+# Editors / tooling
+.idea/
+coverage/
+.vercel/
 
 app-example
 
 # generated native folders
 /ios
 /android
+
+# Uncomment if google-services.json should stay machine-local only:
+# google-services.json

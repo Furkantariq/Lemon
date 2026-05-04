@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    /** Demo / assignment — open read/write (do not ship to production users). */
+    match /lemon_progress/{sessionId} {
+      allow read, write: if true;
+    }
+  }
+}
